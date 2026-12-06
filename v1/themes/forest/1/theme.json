@@ -1,0 +1,23 @@
+{
+  "id": "forest",
+  "version": 1,
+  "minAppVersion": "2026.12",
+  "names": { "en": "Forest" },
+  "category": "STANDARD",
+  "seeds": { "primary": "#2F5D50", "neutral": "#E8EDE4", "neutralVariant": "#D5DED0", "tertiary": "#C08A2E" },
+  "schemeStyle": "FIDELITY",
+  "shape": "SOFT",
+  "surfaces": "TONAL",
+  "lightOverrides": {
+    "background": "#EEF2EA",
+    "surface": "#F6F8F3",
+    "surfaceContainerLowest": "#FFFFFF",
+    "surfaceContainerLow": "#F2F5EE",
+    "surfaceContainer": "#E8EDE4",
+    "surfaceContainerHigh": "#E2E8DD",
+    "surfaceContainerHighest": "#DAE1D4",
+    "onSurface": "#1B241F",
+    "onBackground": "#1B241F"
+  },
+  "pageTexture": "linen"
+}

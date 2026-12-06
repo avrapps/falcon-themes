@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    { "id": "paper",    "type": "theme", "tier": "PRO", "order": 10 },
+    { "id": "midnight", "type": "theme", "tier": "PRO", "order": 20 },
+    { "id": "forest",   "type": "theme", "tier": "PRO", "order": 30 },
+    { "id": "graphite", "type": "theme", "tier": "PRO", "order": 40 }
+  ]
+}

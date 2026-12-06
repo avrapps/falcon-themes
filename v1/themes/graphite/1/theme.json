@@ -1,0 +1,18 @@
+{
+  "id": "graphite",
+  "version": 1,
+  "minAppVersion": "2026.12",
+  "names": { "en": "Graphite" },
+  "category": "STANDARD",
+  "seeds": { "primary": "#3B5BDB", "neutral": "#E9ECEF", "neutralVariant": "#DEE2E6" },
+  "schemeStyle": "FIDELITY",
+  "shape": "SHARP",
+  "surfaces": "OUTLINED",
+  "lightOverrides": {
+    "background": "#F1F3F5",
+    "surface": "#FFFFFF",
+    "surfaceContainerHigh": "#FFFFFF",
+    "onSurface": "#212529",
+    "onBackground": "#212529"
+  }
+}

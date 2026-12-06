@@ -1,0 +1,29 @@
+{
+  "id": "midnight",
+  "version": 1,
+  "minAppVersion": "2026.12",
+  "names": { "en": "Midnight" },
+  "category": "STANDARD",
+  "seeds": { "primary": "#7AA2F7", "neutral": "#0E1726", "neutralVariant": "#1E2A3E", "tertiary": "#2AC3DE" },
+  "schemeStyle": "TONAL_SPOT",
+  "shape": "ROUNDED",
+  "surfaces": "TONAL",
+  "supportsLight": false,
+  "darkOverrides": {
+    "primary": "#7AA2F7",
+    "background": "#0E1726",
+    "surface": "#121C2D",
+    "surfaceContainerLowest": "#0A111D",
+    "surfaceContainerLow": "#111A2A",
+    "surfaceContainer": "#162133",
+    "surfaceContainerHigh": "#1B2739",
+    "surfaceContainerHighest": "#223047",
+    "onSurface": "#DCE3F2",
+    "onBackground": "#DCE3F2",
+    "onSurfaceVariant": "#A9B4CB",
+    "topBar": "#0E1726",
+    "onTopBar": "#DCE3F2",
+    "viewerBackdrop": "#080D16"
+  },
+  "pageTexture": "slate"
+}

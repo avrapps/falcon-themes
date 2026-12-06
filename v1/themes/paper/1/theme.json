@@ -1,0 +1,66 @@
+{
+  "id": "paper",
+  "version": 1,
+  "minAppVersion": "2026.12",
+  "names": {
+    "en": "Paper"
+  },
+  "category": "STANDARD",
+  "seeds": {
+    "primary": "#B5523B",
+    "neutral": "#F5EFE3",
+    "neutralVariant": "#E6DCCB",
+    "tertiary": "#6B7A3A"
+  },
+  "schemeStyle": "FIDELITY",
+  "shape": "SOFT",
+  "surfaces": "OUTLINED",
+  "lightOverrides": {
+    "background": "#F5EFE3",
+    "surface": "#FBF7EF",
+    "surfaceContainerLowest": "#FFFDF8",
+    "surfaceContainerLow": "#F8F2E7",
+    "surfaceContainer": "#F2EBDD",
+    "surfaceContainerHigh": "#FBF7EF",
+    "surfaceContainerHighest": "#E9E0CF",
+    "onSurface": "#2A231C",
+    "onBackground": "#2A231C",
+    "onSurfaceVariant": "#544A3F",
+    "outlineVariant": "#D6CAB5"
+  },
+  "darkOverrides": {
+    "primary": "#E8B488",
+    "onPrimary": "#3D2414",
+    "primaryContainer": "#6E3B27",
+    "onPrimaryContainer": "#FFDCC6",
+    "background": "#1B1713",
+    "onBackground": "#EDE3D6",
+    "surface": "#211C17",
+    "onSurface": "#EDE3D6",
+    "surfaceContainerLowest": "#16120E",
+    "surfaceContainerLow": "#1E1914",
+    "surfaceContainer": "#241E19",
+    "surfaceContainerHigh": "#2A241E",
+    "surfaceContainerHighest": "#342D26",
+    "onSurfaceVariant": "#CFC3B3"
+  },
+  "font": {
+    "family": "Liberation Serif",
+    "license": "OFL-1.1",
+    "files": [
+      {
+        "weight": 400,
+        "url": "https://cdn.jsdelivr.net/gh/avrapps/falcon-pdf-fonts@main/v2/liberation-serif-regular.ttf",
+        "sha256": "058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74",
+        "bytes": 393576
+      },
+      {
+        "weight": 700,
+        "url": "https://cdn.jsdelivr.net/gh/avrapps/falcon-pdf-fonts@main/v2/liberation-serif-bold.ttf",
+        "sha256": "d754ba427cfe0bca54ae052384baa8f842da5bd6550ad4da024ac441e7a7d5ce",
+        "bytes": 370096
+      }
+    ]
+  },
+  "pageTexture": "paper"
+}

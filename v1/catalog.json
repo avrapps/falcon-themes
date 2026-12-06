@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "ref": "v1-2026.12.06",
+  "items": [
+    {
+      "id": "paper",
+      "type": "theme",
+      "category": "STANDARD",
+      "version": 1,
+      "tier": "PRO",
+      "names": {
+        "en": "Paper"
+      },
+      "preview": {
+        "seeds": {
+          "primary": "#B5523B",
+          "neutral": "#F5EFE3",
+          "neutralVariant": "#E6DCCB",
+          "tertiary": "#6B7A3A"
+        },
+        "schemeStyle": "FIDELITY",
+        "shape": "SOFT",
+        "surfaces": "OUTLINED",
+        "lightOverrides": {
+          "background": "#F5EFE3",
+          "surface": "#FBF7EF",
+          "surfaceContainerLowest": "#FFFDF8",
+          "surfaceContainerLow": "#F8F2E7",
+          "surfaceContainer": "#F2EBDD",
+          "surfaceContainerHigh": "#FBF7EF",
+          "surfaceContainerHighest": "#E9E0CF",
+          "onSurface": "#2A231C",
+          "onBackground": "#2A231C",
+          "onSurfaceVariant": "#544A3F",
+          "outlineVariant": "#D6CAB5"
+        },
+        "darkOverrides": {
+          "primary": "#E8B488",
+          "onPrimary": "#3D2414",
+          "primaryContainer": "#6E3B27",
+          "onPrimaryContainer": "#FFDCC6",
+          "background": "#1B1713",
+          "onBackground": "#EDE3D6",
+          "surface": "#211C17",
+          "onSurface": "#EDE3D6",
+          "surfaceContainerLowest": "#16120E",
+          "surfaceContainerLow": "#1E1914",
+          "surfaceContainer": "#241E19",
+          "surfaceContainerHigh": "#2A241E",
+          "surfaceContainerHighest": "#342D26",
+          "onSurfaceVariant": "#CFC3B3"
+        },
+        "supportsLight": true,
+        "supportsDark": true,
+        "fontFamily": "Liberation Serif"
+      },
+      "pack": {
+        "url": "themes/paper/1/theme.json",
+        "sha256": "83bf3493554b7b6858b4a1a42e455a7856091aa504d5b37fd8dd72838b3140fc",
+        "bytes": 1865,
+        "fontBytes": 763672
+      },
+      "hidden": false,
+      "order": 10,
+      "minAppVersion": "2026.12"
+    },
+    {
+      "id": "midnight",
+      "type": "theme",
+      "category": "STANDARD",
+      "version": 1,
+      "tier": "PRO",
+      "names": {
+        "en": "Midnight"
+      },
+      "preview": {
+        "seeds": {
+          "primary": "#7AA2F7",
+          "neutral": "#0E1726",
+          "neutralVariant": "#1E2A3E",
+          "tertiary": "#2AC3DE"
+        },
+        "schemeStyle": "TONAL_SPOT",
+        "shape": "ROUNDED",
+        "surfaces": "TONAL",
+        "lightOverrides": {},
+        "darkOverrides": {
+          "primary": "#7AA2F7",
+          "background": "#0E1726",
+          "surface": "#121C2D",
+          "surfaceContainerLowest": "#0A111D",
+          "surfaceContainerLow": "#111A2A",
+          "surfaceContainer": "#162133",
+          "surfaceContainerHigh": "#1B2739",
+          "surfaceContainerHighest": "#223047",
+          "onSurface": "#DCE3F2",
+          "onBackground": "#DCE3F2",
+          "onSurfaceVariant": "#A9B4CB",
+          "topBar": "#0E1726",
+          "onTopBar": "#DCE3F2",
+          "viewerBackdrop": "#080D16"
+        },
+        "supportsLight": false,
+        "supportsDark": true
+      },
+      "pack": {
+        "url": "themes/midnight/1/theme.json",
+        "sha256": "c073a657e623d982ed67a5975b6b8462fe1b1a3c4b88796a735118c03ed69262",
+        "bytes": 847,
+        "fontBytes": 0
+      },
+      "hidden": false,
+      "order": 20,
+      "minAppVersion": "2026.12"
+    },
+    {
+      "id": "forest",
+      "type": "theme",
+      "category": "STANDARD",
+      "version": 1,
+      "tier": "PRO",
+      "names": {
+        "en": "Forest"
+      },
+      "preview": {
+        "seeds": {
+          "primary": "#2F5D50",
+          "neutral": "#E8EDE4",
+          "neutralVariant": "#D5DED0",
+          "tertiary": "#C08A2E"
+        },
+        "schemeStyle": "FIDELITY",
+        "shape": "SOFT",
+        "surfaces": "TONAL",
+        "lightOverrides": {
+          "background": "#EEF2EA",
+          "surface": "#F6F8F3",
+          "surfaceContainerLowest": "#FFFFFF",
+          "surfaceContainerLow": "#F2F5EE",
+          "surfaceContainer": "#E8EDE4",
+          "surfaceContainerHigh": "#E2E8DD",
+          "surfaceContainerHighest": "#DAE1D4",
+          "onSurface": "#1B241F",
+          "onBackground": "#1B241F"
+        },
+        "darkOverrides": {},
+        "supportsLight": true,
+        "supportsDark": true
+      },
+      "pack": {
+        "url": "themes/forest/1/theme.json",
+        "sha256": "3150d3b150876789b216bd96712f4b1f30ea6dc32a6224b9a820cf4f4433bc14",
+        "bytes": 667,
+        "fontBytes": 0
+      },
+      "hidden": false,
+      "order": 30,
+      "minAppVersion": "2026.12"
+    },
+    {
+      "id": "graphite",
+      "type": "theme",
+      "category": "STANDARD",
+      "version": 1,
+      "tier": "PRO",
+      "names": {
+        "en": "Graphite"
+      },
+      "preview": {
+        "seeds": {
+          "primary": "#3B5BDB",
+          "neutral": "#E9ECEF",
+          "neutralVariant": "#DEE2E6"
+        },
+        "schemeStyle": "FIDELITY",
+        "shape": "SHARP",
+        "surfaces": "OUTLINED",
+        "lightOverrides": {
+          "background": "#F1F3F5",
+          "surface": "#FFFFFF",
+          "surfaceContainerHigh": "#FFFFFF",
+          "onSurface": "#212529",
+          "onBackground": "#212529"
+        },
+        "darkOverrides": {},
+        "supportsLight": true,
+        "supportsDark": true
+      },
+      "pack": {
+        "url": "themes/graphite/1/theme.json",
+        "sha256": "279fec45a0e7cd69c1644347ac66fd0b45242e99a719c3c87ed3448de92b9239",
+        "bytes": 470,
+        "fontBytes": 0
+      },
+      "hidden": false,
+      "order": 40,
+      "minAppVersion": "2026.12"
+    }
+  ]
+}

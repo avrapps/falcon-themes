@@ -1,0 +1,13 @@
+{
+  "id": "texture-slate",
+  "version": 1,
+  "names": {
+    "en": "Slate"
+  },
+  "dark": true,
+  "textColor": "#D8D4CC",
+  "defaultStrength": 60,
+  "tileDp": 256,
+  "image": "tile.webp",
+  "source": "Own work: tools/make_textures.py (procedural, periodic noise)"
+}

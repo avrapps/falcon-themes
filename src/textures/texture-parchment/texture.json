@@ -1,0 +1,13 @@
+{
+  "id": "texture-parchment",
+  "version": 1,
+  "names": {
+    "en": "Parchment"
+  },
+  "dark": false,
+  "textColor": "#3B2F2F",
+  "defaultStrength": 60,
+  "tileDp": 256,
+  "image": "tile.webp",
+  "source": "Own work: tools/make_textures.py (procedural, periodic noise)"
+}

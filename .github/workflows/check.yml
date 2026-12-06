@@ -18,7 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      # Schema, sizes, sha256, the app's contrast check, and v1/ matches src/.
+      - name: Install libwebp tools (texture checks decode tiles with dwebp)
+        run: sudo apt-get update && sudo apt-get install -y webp
+      # Schema, sizes, sha256, the app's contrast check, texture checks, and v1/ matches src/.
       - name: Build catalog (check only)
         run: python3 tools/build_catalog.py --check --verify-fonts
       - name: latest.json points at a v1 tag

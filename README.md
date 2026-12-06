@@ -17,6 +17,9 @@ Spec: `PDFViewer/docs/tasks/app-themes-requirements.md` §4. App side:
 | `latest.json` | The tag the app reads (`{"schemaVersion":1,"ref":"v1-YYYY.MM.DD"}`). Read from `main` through GitHub raw (short cache), so changes reach users within minutes to a day. |
 | `tools/build_catalog.py` | Builds `v1/` from `src/` and runs every check. |
 | `tools/contrast-check/` | The app's WCAG contrast check (port of `ThemeContrast`), run by the build script. |
+| `src/textures/<id>/texture.json` + `tile.webp` | Page texture (Phase 2): dark flag, e-book text colour, default strength, tile size in dp. The tile is 512 × 512, seamless. |
+| `tools/make_textures.py` | Generates the first four tiles (own work, procedural): `python3 tools/make_textures.py --preview` (needs `cwebp`; previews tiled 3 × 3 in `build/`). |
+| `v1/textures/<id>/<version>/tile.webp` | **Built.** Published tiles. The catalog entry carries the mean colour and 5th / 95th percentile luminance. |
 
 The app never applies a Pro or Premium theme without checking the user's plan; packs are public files.
 Themes have no dates or time ranges.
@@ -39,6 +42,15 @@ Themes have no dates or time ranges.
    The app runs the same contrast check again when it loads a pack and never offers one that fails.
 4. Record any asset source in `LICENSES.md`.
 
+## Adding or changing a texture
+
+1. Put a 512 × 512 seamless tile at `src/textures/<id>/tile.webp` (WebP, ≤ 80 KB, target 20–60 KB)
+   and a `texture.json` next to it (`id`, `version`, `names`, `dark`, `textColor`, `defaultStrength`, `tileDp`).
+   Ids start with `texture-` so they never clash with a theme id. Add the id to `src/store.json` with `"type": "texture"`.
+2. `python3 tools/build_catalog.py` checks size, seamless edges and the contrast guard (text ≥ 7:1 on the mean,
+   ≥ 4.5:1 on the 5th / 95th percentile); flatten the tile if it fails. Needs `dwebp`.
+3. Record the source in `LICENSES.md` (CC0 photos: source URL and what was changed).
+
 ## Publishing
 
 ```bash
@@ -57,3 +69,12 @@ runs `build_catalog.py --check --verify-fonts` on every push and pull request.
 | `midnight` | Pro | Periwinkle and teal on navy, rounded, tonal surfaces, dark only |
 | `forest` | Pro | Moss and amber on sage, soft corners, tonal surfaces, light and dark |
 | `graphite` | Pro | Ink blue on cool grey, sharp corners, outlined cards, light and dark |
+
+## Textures
+
+| Id | Tier | Look | Text (e-book) | Default strength |
+|---|---|---|---|---|
+| `texture-paper` | Pro | Cream paper with fine fibres | `#1F1B16` | 60% |
+| `texture-parchment` | Pro | Warm mottled parchment | `#3B2F2F` | 60% |
+| `texture-linen` | Pro | Cream woven linen | `#24211C` | 50% |
+| `texture-slate` | Pro | Dark slate stone (dark) | `#D8D4CC` | 60% |

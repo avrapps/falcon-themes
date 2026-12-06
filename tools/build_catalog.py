@@ -5,9 +5,12 @@ Builds the published store files from src/:
   src/store.json                 tiers, order, hidden flags (edit this to change a tier: no app release)
   src/themes/<id>/theme.json     the pack (same shape as the app's ThemeConfig)
   src/themes/<id>/<font files>   optional OFL font files, referenced by relative url
+  src/textures/<id>/texture.json page texture: text colour, dark flag, default strength, tile size
+  src/textures/<id>/tile.webp    512 x 512 seamless tile (tools/make_textures.py)
 
   ->  v1/themes/<id>/<version>/theme.json (+ local font files)
-      v1/catalog.json            what the app reads (sha256, bytes, preview data, tier)
+      v1/textures/<id>/<version>/tile.webp
+      v1/catalog.json            what the app reads (sha256, bytes, preview data, tier, texture stats)
       latest.json                with --tag: the tag the app should read (see README)
 
 Checks (any failure exits 1, nothing is written):
@@ -16,6 +19,8 @@ Checks (any failure exits 1, nothing is written):
     local font files match their sha256
   - size budget: pack folder <= 300 KB (theme.json + local fonts)
   - contrast: tools/contrast-check (same check as the app's ThemeContrast), unless --skip-contrast
+  - textures (spec §6.4/6.5): 512 x 512, <= 80 KB, seamless edges, body text >= 7:1 against the
+    mean and >= 4.5:1 against the worst 5th/95th percentile luminance (needs `dwebp`)
 
   --check          rebuild in memory and fail if v1/ differs from what is committed (CI)
   --verify-fonts   download absolute font urls and check their sha256 (needs network)
@@ -49,6 +54,8 @@ SCHEME_STYLES = {"TONAL_SPOT", "NEUTRAL", "VIBRANT", "EXPRESSIVE", "FIDELITY", "
 SHAPES = {"SHARP", "ROUNDED", "SOFT"}
 SURFACES = {"SHADOW", "TONAL", "OUTLINED"}
 TIERS = {"FREE", "PRO", "PREMIUM"}
+TEXTURE_BUDGET = 80 * 1024
+TEXTURE_SIZE = 512
 ROLES = {
     "primary", "onPrimary", "primaryContainer", "onPrimaryContainer", "inversePrimary",
     "secondary", "onSecondary", "secondaryContainer", "onSecondaryContainer",
@@ -125,6 +132,115 @@ def validate_theme(tid, theme, errors):
                 err(f"font url must be under {TRUSTED_PREFIX}: {url}")
 
 
+def rel_lum(rgb):
+    def ch(c):
+        c = c / 255.0
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = rgb
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b)
+
+
+def ratio(a, b):
+    hi, lo = max(a, b), min(a, b)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def decode_webp(path):
+    """(width, height, [(r,g,b)...]) via dwebp -ppm."""
+    data = subprocess.run(["dwebp", "-quiet", path, "-ppm", "-o", "-"], capture_output=True, check=True).stdout
+    magic, dims, maxval, pixels = data.split(b"\n", 3)
+    w, h = map(int, dims.split())
+    px = [(pixels[i], pixels[i + 1], pixels[i + 2]) for i in range(0, w * h * 3, 3)]
+    return w, h, px
+
+
+def texture_stats(tid, path, tex, errors):
+    w, h, px = decode_webp(path)
+    if (w, h) != (TEXTURE_SIZE, TEXTURE_SIZE):
+        errors.append(f"{tid}: tile is {w}x{h}, must be {TEXTURE_SIZE}x{TEXTURE_SIZE}")
+        return None
+    n = len(px)
+    mean_rgb = tuple(round(sum(p[i] for p in px) / n) for i in range(3))
+    lums = sorted(rel_lum(p) for p in px)
+    p5, p95 = lums[n * 5 // 100], lums[n * 95 // 100]
+    mean_l = rel_lum(mean_rgb)
+    # Seamless: the jump across the wrap edge must look like any other neighbouring pair.
+    def diff(a, b):
+        return sum(abs(a[i] - b[i]) for i in range(3))
+    inner = sum(diff(px[y * w + x], px[y * w + x + 1]) for y in range(h) for x in range(0, w - 1, 7)) / (h * len(range(0, w - 1, 7)))
+    edge_x = sum(diff(px[y * w + w - 1], px[y * w]) for y in range(h)) / h
+    edge_y = sum(diff(px[(h - 1) * w + x], px[x]) for x in range(w)) / w
+    if max(edge_x, edge_y) > inner * 2.5 + 3:
+        errors.append(f"{tid}: not seamless (edge step {max(edge_x, edge_y):.1f} vs {inner:.1f} inside)")
+    text = tuple(int(tex["textColor"][i:i + 2], 16) for i in (1, 3, 5))
+    tl = rel_lum(text)
+    worst = p5 if not tex.get("dark", False) else p95
+    r_mean, r_worst = ratio(tl, mean_l), ratio(tl, worst)
+    if r_mean < 7.0 or r_worst < 4.5:
+        errors.append(f"{tid}: text contrast {r_mean:.2f}:1 on mean (needs 7), {r_worst:.2f}:1 on worst (needs 4.5)")
+    print(f"OK   {tid}: mean #{mean_rgb[0]:02X}{mean_rgb[1]:02X}{mean_rgb[2]:02X}, text {r_mean:.1f}:1 / {r_worst:.1f}:1")
+    return {
+        "mean": "#%02X%02X%02X" % mean_rgb,
+        "meanLuminance": round(mean_l, 4),
+        "p5Luminance": round(p5, 4),
+        "p95Luminance": round(p95, 4),
+    }
+
+
+def build_texture(tid, entry, tier, files, errors):
+    tdir = os.path.join(SRC, "textures", tid)
+    tpath = os.path.join(tdir, "texture.json")
+    if not os.path.exists(tpath):
+        errors.append(f"{tid}: {tpath} missing")
+        return None
+    _, tex = load_json(tpath)
+    if tex.get("id") != tid:
+        errors.append(f"{tid}: texture.json id must be '{tid}'")
+    if not HEX.match(tex.get("textColor", "")):
+        errors.append(f"{tid}: textColor must be #RRGGBB")
+        return None
+    strength = tex.get("defaultStrength", 60)
+    if not isinstance(strength, int) or not 0 <= strength <= 100:
+        errors.append(f"{tid}: defaultStrength must be 0..100")
+    if not tex.get("names", {}).get("en"):
+        errors.append(f"{tid}: names.en is required")
+    image = os.path.join(tdir, tex.get("image", "tile.webp"))
+    if not os.path.exists(image):
+        errors.append(f"{tid}: {image} missing")
+        return None
+    with open(image, "rb") as fh:
+        data = fh.read()
+    if len(data) > TEXTURE_BUDGET:
+        errors.append(f"{tid}: tile is {len(data)} bytes, budget {TEXTURE_BUDGET}")
+    stats = texture_stats(tid, image, tex, errors)
+    if stats is None:
+        return None
+    version = tex.get("version", 1)
+    rel = f"textures/{tid}/{version}/tile.webp"
+    files[rel] = data
+    item = {
+        "id": tid,
+        "type": "texture",
+        "category": "STANDARD",
+        "version": version,
+        "tier": tier,
+        "names": tex["names"],
+        "pack": {"url": rel, "sha256": sha256(data), "bytes": len(data)},
+        "texture": {
+            "dark": bool(tex.get("dark", False)),
+            "textColor": tex["textColor"].upper(),
+            "defaultStrength": strength,
+            "tileDp": int(tex.get("tileDp", 256)),
+            **stats,
+        },
+        "hidden": bool(entry.get("hidden", False)),
+        "order": int(entry.get("order", 0)),
+    }
+    if tex.get("minAppVersion"):
+        item["minAppVersion"] = tex["minAppVersion"]
+    return item
+
+
 def build(args):
     errors = []
     raw_store, store = load_json(os.path.join(SRC, "store.json"))
@@ -140,12 +256,18 @@ def build(args):
             errors.append(f"store.json: bad or duplicate id '{tid}'")
             continue
         seen.add(tid)
-        if entry.get("type", "theme") != "theme":
-            errors.append(f"{tid}: only type 'theme' is supported (textures come in phase 2)")
-            continue
+        kind = entry.get("type", "theme")
         tier = entry.get("tier", "PRO")
         if tier not in TIERS:
             errors.append(f"{tid}: tier must be one of {sorted(TIERS)}")
+        if kind == "texture":
+            item = build_texture(tid, entry, tier, files, errors)
+            if item:
+                items.append(item)
+            continue
+        if kind != "theme":
+            errors.append(f"{tid}: type must be 'theme' or 'texture'")
+            continue
         tdir = os.path.join(SRC, "themes", tid)
         tpath = os.path.join(tdir, "theme.json")
         if not os.path.exists(tpath):

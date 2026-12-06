@@ -195,6 +195,114 @@
       "hidden": false,
       "order": 40,
       "minAppVersion": "2026.12"
+    },
+    {
+      "id": "texture-paper",
+      "type": "texture",
+      "category": "STANDARD",
+      "version": 1,
+      "tier": "PRO",
+      "names": {
+        "en": "Paper"
+      },
+      "pack": {
+        "url": "textures/texture-paper/1/tile.webp",
+        "sha256": "8cf261e0f7acb01dd200068cd9d080f7fa9affab1ec460a6307536e7a65fd97b",
+        "bytes": 34416
+      },
+      "texture": {
+        "dark": false,
+        "textColor": "#1F1B16",
+        "defaultStrength": 60,
+        "tileDp": 256,
+        "mean": "#F4EDE1",
+        "meanLuminance": 0.8524,
+        "p5Luminance": 0.7833,
+        "p95Luminance": 0.9279
+      },
+      "hidden": false,
+      "order": 100
+    },
+    {
+      "id": "texture-parchment",
+      "type": "texture",
+      "category": "STANDARD",
+      "version": 1,
+      "tier": "PRO",
+      "names": {
+        "en": "Parchment"
+      },
+      "pack": {
+        "url": "textures/texture-parchment/1/tile.webp",
+        "sha256": "d4a0624a695efaf605caa199cb02e21f64548c17bf08d77084d7e83fbe96354a",
+        "bytes": 29846
+      },
+      "texture": {
+        "dark": false,
+        "textColor": "#3B2F2F",
+        "defaultStrength": 60,
+        "tileDp": 256,
+        "mean": "#EEE1C5",
+        "meanLuminance": 0.7606,
+        "p5Luminance": 0.686,
+        "p95Luminance": 0.8251
+      },
+      "hidden": false,
+      "order": 110
+    },
+    {
+      "id": "texture-linen",
+      "type": "texture",
+      "category": "STANDARD",
+      "version": 1,
+      "tier": "PRO",
+      "names": {
+        "en": "Linen"
+      },
+      "pack": {
+        "url": "textures/texture-linen/1/tile.webp",
+        "sha256": "2260c6d9368418f15813506c0bd94bfbdc4fee40ceab58c7e66bde0878d16b24",
+        "bytes": 36580
+      },
+      "texture": {
+        "dark": false,
+        "textColor": "#24211C",
+        "defaultStrength": 50,
+        "tileDp": 256,
+        "mean": "#EEE9DC",
+        "meanLuminance": 0.8162,
+        "p5Luminance": 0.6793,
+        "p95Luminance": 0.9494
+      },
+      "hidden": false,
+      "order": 120
+    },
+    {
+      "id": "texture-slate",
+      "type": "texture",
+      "category": "STANDARD",
+      "version": 1,
+      "tier": "PRO",
+      "names": {
+        "en": "Slate"
+      },
+      "pack": {
+        "url": "textures/texture-slate/1/tile.webp",
+        "sha256": "b958593f179fb7acc3d10e45f39a51ef51e3546ef8ac794d5ca40bd67e628e4d",
+        "bytes": 30006
+      },
+      "texture": {
+        "dark": true,
+        "textColor": "#D8D4CC",
+        "defaultStrength": 60,
+        "tileDp": 256,
+        "mean": "#2A2B2F",
+        "meanLuminance": 0.0243,
+        "p5Luminance": 0.0159,
+        "p95Luminance": 0.0345
+      },
+      "hidden": false,
+      "order": 130
     }
   ]
 }

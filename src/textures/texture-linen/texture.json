@@ -1,0 +1,13 @@
+{
+  "id": "texture-linen",
+  "version": 1,
+  "names": {
+    "en": "Linen"
+  },
+  "dark": false,
+  "textColor": "#24211C",
+  "defaultStrength": 50,
+  "tileDp": 256,
+  "image": "tile.webp",
+  "source": "Own work: tools/make_textures.py (procedural, periodic noise)"
+}

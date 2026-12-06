@@ -1,0 +1,13 @@
+{
+  "id": "texture-paper",
+  "version": 1,
+  "names": {
+    "en": "Paper"
+  },
+  "dark": false,
+  "textColor": "#1F1B16",
+  "defaultStrength": 60,
+  "tileDp": 256,
+  "image": "tile.webp",
+  "source": "Own work: tools/make_textures.py (procedural, periodic noise)"
+}

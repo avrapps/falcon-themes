@@ -1,0 +1,97 @@
+{
+  "id": "diwali",
+  "version": 1,
+  "minAppVersion": "2026.12",
+  "names": {
+    "en": "Diwali",
+    "hi": "दिवाली"
+  },
+  "category": "FESTIVE",
+  "seeds": {
+    "primary": "#B45309",
+    "neutral": "#FFF4E6",
+    "neutralVariant": "#F1DFC8",
+    "tertiary": "#7A1F3D"
+  },
+  "schemeStyle": "FIDELITY",
+  "shape": "SOFT",
+  "surfaces": "TONAL",
+  "lightOverrides": {
+    "background": "#FFF8EF",
+    "surface": "#FFFBF5",
+    "onSurface": "#2B1A12",
+    "onBackground": "#2B1A12"
+  },
+  "darkOverrides": {
+    "background": "#1A0F12",
+    "surface": "#211417",
+    "surfaceContainerLowest": "#150B0E",
+    "surfaceContainerLow": "#1E1215",
+    "surfaceContainer": "#26171A",
+    "surfaceContainerHigh": "#301E21",
+    "surfaceContainerHighest": "#3B262A",
+    "onSurface": "#F6E7DA",
+    "onBackground": "#F6E7DA"
+  },
+  "appBackground": {
+    "type": "PATTERN",
+    "pattern": "assets/pattern.webp",
+    "darkPattern": "assets/pattern-dark.webp",
+    "opacity": 0.07,
+    "tileDp": 140
+  },
+  "header": {
+    "lightColors": [
+      "#FFE7C2",
+      "#FFD7A8",
+      "#FBD0C4"
+    ],
+    "darkColors": [
+      "#3B0F23",
+      "#4A1D12",
+      "#2B1418"
+    ],
+    "image": "assets/header.webp",
+    "lottie": "assets/diya.json",
+    "lottieLoops": 3,
+    "lottieStillProgress": 0.25,
+    "heightDp": 120
+  },
+  "effect": {
+    "type": "SPARKLE",
+    "area": "HEADER",
+    "density": 16,
+    "colors": [
+      "#F59E0B",
+      "#FCD34D",
+      "#EA580C"
+    ],
+    "shape": "STAR",
+    "speed": 0.7,
+    "opacity": 0.9,
+    "trigger": "APP_OPEN",
+    "durationSec": 8
+  },
+  "assets": [
+    {
+      "path": "assets/header.webp",
+      "sha256": "848cb80da5f7efdd64012ffe4a7bd49d1d0fa7f7d9a14940c7021ef7c2e34676",
+      "bytes": 14048
+    },
+    {
+      "path": "assets/pattern.webp",
+      "sha256": "296764d442cf793a8510e27b07ba9ccf6a2bfaf21973d28819fd92417dc1384c",
+      "bytes": 6422
+    },
+    {
+      "path": "assets/pattern-dark.webp",
+      "sha256": "e395c390820854ea53a482158db72f3a3ff006ea4d280eb1576865b55e0c7989",
+      "bytes": 6560
+    },
+    {
+      "path": "assets/diya.json",
+      "sha256": "a8ef536e72762603ecc92eb471b177bfa8aa334f65c49b576ecd543eaad1338b",
+      "bytes": 5860
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "christmas",
+  "version": 1,
+  "minAppVersion": "2026.12",
+  "names": {
+    "en": "Christmas"
+  },
+  "category": "FESTIVE",
+  "seeds": {
+    "primary": "#1E5631",
+    "neutral": "#F3F6F2",
+    "neutralVariant": "#DDE5DC",
+    "tertiary": "#C62828"
+  },
+  "schemeStyle": "FIDELITY",
+  "shape": "ROUNDED",
+  "surfaces": "SHADOW",
+  "lightOverrides": {
+    "background": "#F5F8F4",
+    "onSurface": "#17231B",
+    "onBackground": "#17231B"
+  },
+  "darkOverrides": {
+    "background": "#0E1712",
+    "surface": "#131E17",
+    "surfaceContainerLowest": "#0A120D",
+    "surfaceContainerLow": "#111B15",
+    "surfaceContainer": "#16221B",
+    "surfaceContainerHigh": "#1E2B23",
+    "surfaceContainerHighest": "#28362D",
+    "onSurface": "#E4EEE6",
+    "onBackground": "#E4EEE6"
+  },
+  "appBackground": {
+    "type": "PATTERN",
+    "pattern": "assets/pattern.webp",
+    "darkPattern": "assets/pattern-dark.webp",
+    "opacity": 0.08,
+    "tileDp": 160
+  },
+  "header": {
+    "lightColors": [
+      "#E2EFE5",
+      "#F2F7F2",
+      "#F8E4E4"
+    ],
+    "darkColors": [
+      "#0E2618",
+      "#13261C",
+      "#2B1215"
+    ],
+    "image": "assets/header.webp",
+    "lottie": "assets/star.json",
+    "lottieLoops": 3,
+    "lottieStillProgress": 0.5,
+    "heightDp": 120
+  },
+  "effect": {
+    "type": "SNOW",
+    "area": "HEADER",
+    "density": 24,
+    "colors": [
+      "#8FA9BF",
+      "#B7CADB",
+      "#FFFFFF"
+    ],
+    "shape": "DOT",
+    "speed": 0.6,
+    "opacity": 0.85,
+    "trigger": "APP_OPEN",
+    "durationSec": 10
+  },
+  "assets": [
+    {
+      "path": "assets/header.webp",
+      "sha256": "faa187e8cd85645231f6d68ada3831bedea943167687e4372fcbb2119fac84c9",
+      "bytes": 12132
+    },
+    {
+      "path": "assets/pattern.webp",
+      "sha256": "fc9ae7c33e15eaa96689dca4145ce833268506e882ae4cc3f0f7a34828cb68ec",
+      "bytes": 2516
+    },
+    {
+      "path": "assets/pattern-dark.webp",
+      "sha256": "ee6161bbc88f756b97ee01430779ce54838f3c0d16eee1d1d3ea144dbd1644d2",
+      "bytes": 2074
+    },
+    {
+      "path": "assets/star.json",
+      "sha256": "080e124b3d4a866ed79abe294144aaef3d760eb54ea99f044d7cb8dec711b295",
+      "bytes": 4804
+    }
+  ]
+}

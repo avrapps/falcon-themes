@@ -197,6 +197,130 @@
       "minAppVersion": "2026.12"
     },
     {
+      "id": "diwali",
+      "type": "theme",
+      "category": "FESTIVE",
+      "version": 1,
+      "tier": "PREMIUM",
+      "names": {
+        "en": "Diwali",
+        "hi": "दिवाली"
+      },
+      "preview": {
+        "seeds": {
+          "primary": "#B45309",
+          "neutral": "#FFF4E6",
+          "neutralVariant": "#F1DFC8",
+          "tertiary": "#7A1F3D"
+        },
+        "schemeStyle": "FIDELITY",
+        "shape": "SOFT",
+        "surfaces": "TONAL",
+        "lightOverrides": {
+          "background": "#FFF8EF",
+          "surface": "#FFFBF5",
+          "onSurface": "#2B1A12",
+          "onBackground": "#2B1A12"
+        },
+        "darkOverrides": {
+          "background": "#1A0F12",
+          "surface": "#211417",
+          "surfaceContainerLowest": "#150B0E",
+          "surfaceContainerLow": "#1E1215",
+          "surfaceContainer": "#26171A",
+          "surfaceContainerHigh": "#301E21",
+          "surfaceContainerHighest": "#3B262A",
+          "onSurface": "#F6E7DA",
+          "onBackground": "#F6E7DA"
+        },
+        "supportsLight": true,
+        "supportsDark": true,
+        "header": {
+          "lightColors": [
+            "#FFE7C2",
+            "#FFD7A8",
+            "#FBD0C4"
+          ],
+          "darkColors": [
+            "#3B0F23",
+            "#4A1D12",
+            "#2B1418"
+          ]
+        }
+      },
+      "pack": {
+        "url": "themes/diwali/1/theme.json",
+        "sha256": "aaa7c137d8acc2bc21dae8f28d765202e5661c1aea44a575eb5f795cdf8acec9",
+        "bytes": 2225,
+        "fontBytes": 0,
+        "assetBytes": 32890
+      },
+      "hidden": false,
+      "order": 50,
+      "minAppVersion": "2026.12"
+    },
+    {
+      "id": "christmas",
+      "type": "theme",
+      "category": "FESTIVE",
+      "version": 1,
+      "tier": "PREMIUM",
+      "names": {
+        "en": "Christmas"
+      },
+      "preview": {
+        "seeds": {
+          "primary": "#1E5631",
+          "neutral": "#F3F6F2",
+          "neutralVariant": "#DDE5DC",
+          "tertiary": "#C62828"
+        },
+        "schemeStyle": "FIDELITY",
+        "shape": "ROUNDED",
+        "surfaces": "SHADOW",
+        "lightOverrides": {
+          "background": "#F5F8F4",
+          "onSurface": "#17231B",
+          "onBackground": "#17231B"
+        },
+        "darkOverrides": {
+          "background": "#0E1712",
+          "surface": "#131E17",
+          "surfaceContainerLowest": "#0A120D",
+          "surfaceContainerLow": "#111B15",
+          "surfaceContainer": "#16221B",
+          "surfaceContainerHigh": "#1E2B23",
+          "surfaceContainerHighest": "#28362D",
+          "onSurface": "#E4EEE6",
+          "onBackground": "#E4EEE6"
+        },
+        "supportsLight": true,
+        "supportsDark": true,
+        "header": {
+          "lightColors": [
+            "#E2EFE5",
+            "#F2F7F2",
+            "#F8E4E4"
+          ],
+          "darkColors": [
+            "#0E2618",
+            "#13261C",
+            "#2B1215"
+          ]
+        }
+      },
+      "pack": {
+        "url": "themes/christmas/1/theme.json",
+        "sha256": "706b7a128a7ad00196b05041f790a48950e3923641632b0e7d71af6e22e6299d",
+        "bytes": 2174,
+        "fontBytes": 0,
+        "assetBytes": 21526
+      },
+      "hidden": false,
+      "order": 60,
+      "minAppVersion": "2026.12"
+    },
+    {
       "id": "texture-paper",
       "type": "texture",
       "category": "STANDARD",

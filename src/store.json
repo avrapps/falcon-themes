@@ -1,13 +1,15 @@
 {
   "schemaVersion": 1,
   "items": [
-    { "id": "paper",               "type": "theme",   "tier": "PRO", "order": 10 },
-    { "id": "midnight",            "type": "theme",   "tier": "PRO", "order": 20 },
-    { "id": "forest",              "type": "theme",   "tier": "PRO", "order": 30 },
-    { "id": "graphite",            "type": "theme",   "tier": "PRO", "order": 40 },
-    { "id": "texture-paper",       "type": "texture", "tier": "PRO", "order": 100 },
-    { "id": "texture-parchment",   "type": "texture", "tier": "PRO", "order": 110 },
-    { "id": "texture-linen",       "type": "texture", "tier": "PRO", "order": 120 },
-    { "id": "texture-slate",       "type": "texture", "tier": "PRO", "order": 130 }
+    { "id": "paper",             "type": "theme",   "tier": "PRO",     "order": 10 },
+    { "id": "midnight",          "type": "theme",   "tier": "PRO",     "order": 20 },
+    { "id": "forest",            "type": "theme",   "tier": "PRO",     "order": 30 },
+    { "id": "graphite",          "type": "theme",   "tier": "PRO",     "order": 40 },
+    { "id": "diwali",            "type": "theme",   "tier": "PREMIUM", "order": 50 },
+    { "id": "christmas",         "type": "theme",   "tier": "PREMIUM", "order": 60 },
+    { "id": "texture-paper",     "type": "texture", "tier": "PRO",     "order": 100 },
+    { "id": "texture-parchment", "type": "texture", "tier": "PRO",     "order": 110 },
+    { "id": "texture-linen",     "type": "texture", "tier": "PRO",     "order": 120 },
+    { "id": "texture-slate",     "type": "texture", "tier": "PRO",     "order": 130 }
   ]
 }

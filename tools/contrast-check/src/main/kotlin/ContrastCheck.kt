@@ -27,6 +27,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
@@ -93,7 +94,11 @@ fun check(theme: JsonObject, isDark: Boolean): List<String> {
     val c = s + f
     val textMin = if (theme.str("category") == "ACCESSIBILITY") HIGH_CONTRAST_TEXT_MIN else TEXT_MIN
     val mode = if (isDark) "dark" else "light"
-    return (TEXT_PAIRS.map { (fg, bg) -> Triple("$fg/$bg", ratio(c[fg]!!, c[bg]!!), textMin) } +
+    // Home's title is drawn in onTopBar on the header gradient (app: ThemeContrast.headerPairs).
+    val headerStops = theme["header"]?.jsonObject?.get(if (isDark) "darkColors" else "lightColors")
+        ?.jsonArray?.mapNotNull { parseHex(it.jsonPrimitive.content) }.orEmpty()
+    val header = headerStops.mapIndexed { i, bg -> Triple("onTopBar/header[$i]", ratio(c["onTopBar"]!!, bg), textMin) }
+    return (header + TEXT_PAIRS.map { (fg, bg) -> Triple("$fg/$bg", ratio(c[fg]!!, c[bg]!!), textMin) } +
         NON_TEXT_PAIRS.map { (fg, bg) -> Triple("$fg/$bg", ratio(c[fg]!!, c[bg]!!), NON_TEXT_MIN) })
         .filter { it.second < it.third }
         .map { (name, r, req) -> "$mode: $name = ${"%.2f".format(r)} (needs $req)" }

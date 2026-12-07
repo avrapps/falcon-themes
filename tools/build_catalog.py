@@ -5,6 +5,8 @@ Builds the published store files from src/:
   src/store.json                 tiers, order, hidden flags (edit this to change a tier: no app release)
   src/themes/<id>/theme.json     the pack (same shape as the app's ThemeConfig)
   src/themes/<id>/<font files>   optional OFL font files, referenced by relative url
+  src/themes/<id>/assets/…       optional decoration files (header art, pattern tile, Lottie JSON),
+                                 listed in theme.json "assets" with sha256 and bytes
   src/textures/<id>/texture.json page texture: text colour, dark flag, default strength, tile size
   src/textures/<id>/tile.webp    512 x 512 seamless tile (tools/make_textures.py)
 
@@ -17,7 +19,9 @@ Checks (any failure exits 1, nothing is written):
   - theme.json schema: required fields, enum values, #RRGGBB colours, store-only rules
   - fonts: OFL-1.1 only, sha256 present, absolute urls only on our jsDelivr folder,
     local font files match their sha256
-  - size budget: pack folder <= 300 KB (theme.json + local fonts)
+  - size budget: pack folder <= 300 KB (theme.json + local fonts + assets), Lottie <= 60 KB
+  - decorations (spec §5): appBackground / header / effect enums and ranges, every referenced file
+    listed in "assets", asset sha256 and bytes match the file (fix with --update-assets)
   - contrast: tools/contrast-check (same check as the app's ThemeContrast), unless --skip-contrast
   - textures (spec §6.4/6.5): 512 x 512, <= 80 KB, seamless edges, body text >= 7:1 against the
     mean and >= 4.5:1 against the worst 5th/95th percentile luminance (needs `dwebp`)
@@ -25,6 +29,7 @@ Checks (any failure exits 1, nothing is written):
   --check          rebuild in memory and fail if v1/ differs from what is committed (CI)
   --verify-fonts   download absolute font urls and check their sha256 (needs network)
   --tag TAG        record TAG as catalog "ref" and write latest.json pointing at it
+  --update-assets  rewrite the sha256 / bytes of every listed asset in src/themes/*/theme.json first
 
 Standard library only.
 """
@@ -55,6 +60,14 @@ SHAPES = {"SHARP", "ROUNDED", "SOFT"}
 SURFACES = {"SHADOW", "TONAL", "OUTLINED"}
 TIERS = {"FREE", "PRO", "PREMIUM"}
 TEXTURE_BUDGET = 80 * 1024
+LOTTIE_BUDGET = 60 * 1024
+ASSET_PATH = re.compile(r"^[a-z0-9][a-z0-9_./-]*$")
+ASSET_EXT = {"webp", "png", "json"}
+BACKGROUND_TYPES = {"SOLID", "GRADIENT", "PATTERN"}
+EFFECT_TYPES = {"SNOW", "SPARKLE", "GLOW", "FLOAT_UP", "FALL", "BURST"}
+EFFECT_AREAS = {"HEADER", "HOME"}
+PARTICLE_SHAPES = {"DOT", "STAR", "ASSET"}
+EFFECT_TRIGGERS = {"APPLY", "APP_OPEN", "ALWAYS_ON_HOME"}
 TEXTURE_SIZE = 512
 ROLES = {
     "primary", "onPrimary", "primaryContainer", "onPrimaryContainer", "inversePrimary",
@@ -130,6 +143,115 @@ def validate_theme(tid, theme, errors):
             url = str(f.get("url", ""))
             if url.startswith("http") and not url.startswith(TRUSTED_PREFIX):
                 err(f"font url must be under {TRUSTED_PREFIX}: {url}")
+
+
+def validate_decorations(tid, theme, errors):
+    """Same rules as the app's ThemePackValidator.checkDecorations (spec §5, §8)."""
+    def err(msg):
+        errors.append(f"{tid}: {msg}")
+
+    assets = theme.get("assets") or []
+    paths = [a.get("path", "") for a in assets]
+    if len(set(paths)) != len(paths):
+        err("duplicate asset path")
+    for a in assets:
+        path = a.get("path", "")
+        if not ASSET_PATH.match(path) or ".." in path:
+            err(f"asset path not allowed: {path}")
+        if path.rsplit(".", 1)[-1] not in ASSET_EXT:
+            err(f"asset type not allowed: {path}")
+        if not SHA.match(str(a.get("sha256", ""))):
+            err(f"asset {path} needs a lowercase sha256 (run with --update-assets)")
+    by_path = {a.get("path"): a for a in assets}
+
+    def image(path, what):
+        if path is None:
+            return
+        if path not in by_path:
+            err(f"{what} {path} is not listed in assets")
+        elif path.endswith(".json"):
+            err(f"{what} {path} is not an image")
+
+    def colours(what, stops):
+        if stops and not 2 <= len(stops) <= 4:
+            err(f"{what} needs 2-4 colours")
+        for c in stops:
+            if not HEX.match(str(c)):
+                err(f"{what} '{c}' is not #RRGGBB")
+
+    bg = theme.get("appBackground")
+    if bg:
+        if bg.get("type", "SOLID") not in BACKGROUND_TYPES:
+            err(f"appBackground.type must be one of {sorted(BACKGROUND_TYPES)}")
+        colours("appBackground.lightColors", bg.get("lightColors", []))
+        colours("appBackground.darkColors", bg.get("darkColors", []))
+        image(bg.get("pattern"), "appBackground.pattern")
+        image(bg.get("darkPattern"), "appBackground.darkPattern")
+        if bg.get("type") == "PATTERN" and not bg.get("pattern"):
+            err("PATTERN background needs a pattern")
+        if not 0 <= bg.get("opacity", 0.08) <= 0.25:
+            err("appBackground.opacity must be 0..0.25")
+        if not 16 <= bg.get("tileDp", 160) <= 1024:
+            err("appBackground.tileDp must be 16..1024")
+    header = theme.get("header")
+    if header:
+        colours("header.lightColors", header.get("lightColors", []))
+        colours("header.darkColors", header.get("darkColors", []))
+        image(header.get("image"), "header.image")
+        image(header.get("darkImage"), "header.darkImage")
+        lottie = header.get("lottie")
+        if lottie:
+            if lottie not in by_path:
+                err(f"header.lottie {lottie} is not listed in assets")
+            elif not lottie.endswith(".json"):
+                err("header.lottie must be a .json file")
+        if not 64 <= header.get("heightDp", 112) <= 180:
+            err("header.heightDp must be 64..180")
+        if not 1 <= header.get("lottieLoops", 2) <= 5:
+            err("header.lottieLoops must be 1..5")
+    effect = theme.get("effect")
+    if effect:
+        if effect.get("type") not in EFFECT_TYPES:
+            err(f"effect.type must be one of {sorted(EFFECT_TYPES)}")
+        if effect.get("area", "HEADER") not in EFFECT_AREAS:
+            err(f"effect.area must be one of {sorted(EFFECT_AREAS)}")
+        if effect.get("shape", "DOT") not in PARTICLE_SHAPES:
+            err(f"effect.shape must be one of {sorted(PARTICLE_SHAPES)}")
+        if effect.get("trigger", "APP_OPEN") not in EFFECT_TRIGGERS:
+            err(f"effect.trigger must be one of {sorted(EFFECT_TRIGGERS)}")
+        if not 1 <= effect.get("density", 18) <= 30:
+            err("effect.density must be 1..30 (the app caps it at 30)")
+        if not 0.2 <= effect.get("speed", 0.6) <= 1.5:
+            err("effect.speed must be 0.2..1.5")
+        if not 0 <= effect.get("opacity", 0.8) <= 1:
+            err("effect.opacity must be 0..1")
+        duration = effect.get("durationSec", 8)
+        if not 0 <= duration <= 30 or (duration == 0 and effect.get("trigger") != "ALWAYS_ON_HOME"):
+            err("effect.durationSec must be 1..30 (0 = loop, ALWAYS_ON_HOME only)")
+        for c in effect.get("colors", []):
+            if not HEX.match(str(c)):
+                err(f"effect.colors '{c}' is not #RRGGBB")
+        if effect.get("shape") == "ASSET":
+            if not effect.get("asset"):
+                err("ASSET particles need an asset")
+            image(effect.get("asset"), "effect.asset")
+
+
+def update_assets(tpath, tdir):
+    """Rewrites sha256 / bytes of the listed assets from the files on disk (keeps the file's layout)."""
+    with open(tpath, encoding="utf-8") as f:
+        text = f.read()
+    theme = json.loads(text)
+    for a in theme.get("assets", []):
+        local = os.path.join(tdir, a["path"])
+        if not os.path.exists(local):
+            continue
+        with open(local, "rb") as fh:
+            data = fh.read()
+        a["sha256"], a["bytes"] = sha256(data), len(data)
+    if theme.get("assets"):
+        with open(tpath, "w", encoding="utf-8") as f:
+            f.write(json.dumps(theme, indent=2, ensure_ascii=False) + "\n")
 
 
 def rel_lum(rgb):
@@ -273,8 +395,11 @@ def build(args):
         if not os.path.exists(tpath):
             errors.append(f"{tid}: {tpath} missing")
             continue
+        if args.update_assets:
+            update_assets(tpath, tdir)
         raw, theme = load_json(tpath)
         validate_theme(tid, theme, errors)
+        validate_decorations(tid, theme, errors)
         if theme.get("category") == "FESTIVE" and tier != "PREMIUM":
             errors.append(f"{tid}: festive themes are PREMIUM (decided 2026-12-06)")
         theme_paths.append(tpath)
@@ -298,6 +423,30 @@ def build(args):
             files[f"{pack_dir}/{url}"] = data
             pack_bytes += len(data)
             font_bytes += len(data)
+        asset_bytes = 0
+        for a in theme.get("assets", []):
+            local = os.path.join(tdir, a.get("path", ""))
+            if not os.path.exists(local):
+                errors.append(f"{tid}: asset {a.get('path')} missing")
+                continue
+            with open(local, "rb") as fh:
+                data = fh.read()
+            if sha256(data) != a.get("sha256") or len(data) != a.get("bytes"):
+                errors.append(f"{tid}: {a.get('path')} sha256/bytes do not match theme.json (run with --update-assets)")
+            if a.get("path", "").endswith(".json"):
+                if len(data) > LOTTIE_BUDGET:
+                    errors.append(f"{tid}: {a['path']} is {len(data)} bytes, Lottie budget {LOTTIE_BUDGET}")
+                try:
+                    anim = json.loads(data)
+                    if not all(k in anim for k in ("v", "fr", "ip", "op", "w", "h", "layers")):
+                        errors.append(f"{tid}: {a['path']} is not a Lottie animation")
+                    if anim.get("assets"):
+                        errors.append(f"{tid}: {a['path']} must not embed images or precomps")
+                except ValueError:
+                    errors.append(f"{tid}: {a['path']} is not valid JSON")
+            files[f"{pack_dir}/{a['path']}"] = data
+            pack_bytes += len(data)
+            asset_bytes += len(data)
         if pack_bytes > PACK_BUDGET:
             errors.append(f"{tid}: pack is {pack_bytes} bytes, budget {PACK_BUDGET}")
         files[f"{pack_dir}/theme.json"] = raw
@@ -313,6 +462,13 @@ def build(args):
         }
         if theme.get("font"):
             preview["fontFamily"] = theme["font"]["family"]
+        # Gradients only, so store cards look like the theme before the pack is downloaded.
+        if theme.get("header"):
+            h = theme["header"]
+            preview["header"] = {k: h[k] for k in ("lightColors", "darkColors") if h.get(k)}
+        if theme.get("appBackground", {}).get("lightColors") or theme.get("appBackground", {}).get("darkColors"):
+            b = theme["appBackground"]
+            preview["appBackground"] = {"type": "GRADIENT", **{k: b[k] for k in ("lightColors", "darkColors") if b.get(k)}}
         item = {
             "id": tid,
             "type": "theme",
@@ -326,6 +482,7 @@ def build(args):
                 "sha256": sha256(raw),
                 "bytes": len(raw),
                 "fontBytes": font_bytes,
+                **({"assetBytes": asset_bytes} if asset_bytes else {}),
             },
             "hidden": bool(entry.get("hidden", False)),
             "order": int(entry.get("order", 0)),
@@ -378,6 +535,7 @@ def main():
     p.add_argument("--verify-fonts", action="store_true")
     p.add_argument("--skip-contrast", action="store_true")
     p.add_argument("--tag")
+    p.add_argument("--update-assets", action="store_true")
     args = p.parse_args()
     files = build(args)
 

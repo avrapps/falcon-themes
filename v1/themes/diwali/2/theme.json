@@ -1,6 +1,6 @@
 {
   "id": "diwali",
-  "version": 1,
+  "version": 2,
   "minAppVersion": "2026.12",
   "names": {
     "en": "Diwali",
@@ -50,12 +50,7 @@
       "#3B0F23",
       "#4A1D12",
       "#2B1418"
-    ],
-    "image": "assets/header.webp",
-    "lottie": "assets/diya.json",
-    "lottieLoops": 3,
-    "lottieStillProgress": 0.25,
-    "heightDp": 120
+    ]
   },
   "effect": {
     "type": "SPARKLE",
@@ -74,11 +69,6 @@
   },
   "assets": [
     {
-      "path": "assets/header.webp",
-      "sha256": "848cb80da5f7efdd64012ffe4a7bd49d1d0fa7f7d9a14940c7021ef7c2e34676",
-      "bytes": 14048
-    },
-    {
       "path": "assets/pattern.webp",
       "sha256": "296764d442cf793a8510e27b07ba9ccf6a2bfaf21973d28819fd92417dc1384c",
       "bytes": 6422
@@ -87,11 +77,6 @@
       "path": "assets/pattern-dark.webp",
       "sha256": "e395c390820854ea53a482158db72f3a3ff006ea4d280eb1576865b55e0c7989",
       "bytes": 6560
-    },
-    {
-      "path": "assets/diya.json",
-      "sha256": "a8ef536e72762603ecc92eb471b177bfa8aa334f65c49b576ecd543eaad1338b",
-      "bytes": 5860
     }
   ]
 }

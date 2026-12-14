@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "ref": "v1-2026.12.07.2",
+  "ref": "v1-2026.12.14",
   "items": [
     {
       "id": "paper",
@@ -200,7 +200,7 @@
       "id": "diwali",
       "type": "theme",
       "category": "FESTIVE",
-      "version": 1,
+      "version": 2,
       "tier": "PREMIUM",
       "names": {
         "en": "Diwali",
@@ -249,11 +249,11 @@
         }
       },
       "pack": {
-        "url": "themes/diwali/1/theme.json",
-        "sha256": "aaa7c137d8acc2bc21dae8f28d765202e5661c1aea44a575eb5f795cdf8acec9",
-        "bytes": 2225,
+        "url": "themes/diwali/2/theme.json",
+        "sha256": "3120fd53f61f089d26147cbd266e563ce736c704e4e482daea4ba1861f6b5b68",
+        "bytes": 1775,
         "fontBytes": 0,
-        "assetBytes": 32890
+        "assetBytes": 12982
       },
       "hidden": false,
       "order": 50,
@@ -263,7 +263,7 @@
       "id": "christmas",
       "type": "theme",
       "category": "FESTIVE",
-      "version": 1,
+      "version": 2,
       "tier": "PREMIUM",
       "names": {
         "en": "Christmas"
@@ -310,11 +310,11 @@
         }
       },
       "pack": {
-        "url": "themes/christmas/1/theme.json",
-        "sha256": "706b7a128a7ad00196b05041f790a48950e3923641632b0e7d71af6e22e6299d",
-        "bytes": 2174,
+        "url": "themes/christmas/2/theme.json",
+        "sha256": "12e83642272aba0f3b986120338e357b0c96a0a27ff92b0de1ba06e854ef4fe1",
+        "bytes": 1725,
         "fontBytes": 0,
-        "assetBytes": 21526
+        "assetBytes": 4590
       },
       "hidden": false,
       "order": 60,

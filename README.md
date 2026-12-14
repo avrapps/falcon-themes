@@ -46,7 +46,9 @@ Themes have no dates or time ranges.
 
 ## Decorations: header, background, effect (Phase 3, spec §5)
 
-Any theme can carry these; festive themes do. All of it is data in `theme.json`:
+Any theme can carry these; festive ("special" in the app) themes do. Since 2026-12-14 the app draws the
+header as a gradient only: `image`, `darkImage`, `lottie`, `lottieLoops`, `lottieStillProgress` and `heightDp`
+are ignored, so new packs leave them out. All of it is data in `theme.json`:
 
 ```json
 "appBackground": { "type": "PATTERN", "pattern": "assets/pattern.webp", "darkPattern": "assets/pattern-dark.webp",
@@ -108,8 +110,8 @@ runs `build_catalog.py --check --verify-fonts` on every push and pull request.
 | `midnight` | Pro | Periwinkle and teal on navy, rounded, tonal surfaces, dark only |
 | `forest` | Pro | Moss and amber on sage, soft corners, tonal surfaces, light and dark |
 | `graphite` | Pro | Ink blue on cool grey, sharp corners, outlined cards, light and dark |
-| `diwali` | Premium (festive) | Deep marigold and maroon on cream, soft corners; rangoli pattern, row of diyas, flickering diya (Lottie), gold sparkles |
-| `christmas` | Premium (festive) | Pine green and berry red, rounded, shadows; snowflake pattern, pine garland with baubles, glowing star (Lottie), light snowfall |
+| `diwali` | Premium (festive) | Deep marigold and maroon on cream, soft corners; rangoli pattern, gradient header, gold sparkles |
+| `christmas` | Premium (festive) | Pine green and berry red, rounded, shadows; snowflake pattern, gradient header, light snowfall |
 
 ## Textures
 

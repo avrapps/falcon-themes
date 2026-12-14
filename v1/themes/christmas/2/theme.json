@@ -1,6 +1,6 @@
 {
   "id": "christmas",
-  "version": 1,
+  "version": 2,
   "minAppVersion": "2026.12",
   "names": {
     "en": "Christmas"
@@ -48,12 +48,7 @@
       "#0E2618",
       "#13261C",
       "#2B1215"
-    ],
-    "image": "assets/header.webp",
-    "lottie": "assets/star.json",
-    "lottieLoops": 3,
-    "lottieStillProgress": 0.5,
-    "heightDp": 120
+    ]
   },
   "effect": {
     "type": "SNOW",
@@ -72,11 +67,6 @@
   },
   "assets": [
     {
-      "path": "assets/header.webp",
-      "sha256": "faa187e8cd85645231f6d68ada3831bedea943167687e4372fcbb2119fac84c9",
-      "bytes": 12132
-    },
-    {
       "path": "assets/pattern.webp",
       "sha256": "fc9ae7c33e15eaa96689dca4145ce833268506e882ae4cc3f0f7a34828cb68ec",
       "bytes": 2516
@@ -85,11 +75,6 @@
       "path": "assets/pattern-dark.webp",
       "sha256": "ee6161bbc88f756b97ee01430779ce54838f3c0d16eee1d1d3ea144dbd1644d2",
       "bytes": 2074
-    },
-    {
-      "path": "assets/star.json",
-      "sha256": "080e124b3d4a866ed79abe294144aaef3d760eb54ea99f044d7cb8dec711b295",
-      "bytes": 4804
     }
   ]
 }

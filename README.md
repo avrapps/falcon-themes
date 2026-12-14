@@ -110,8 +110,8 @@ runs `build_catalog.py --check --verify-fonts` on every push and pull request.
 | `midnight` | Pro | Periwinkle and teal on navy, rounded, tonal surfaces, dark only |
 | `forest` | Pro | Moss and amber on sage, soft corners, tonal surfaces, light and dark |
 | `graphite` | Pro | Ink blue on cool grey, sharp corners, outlined cards, light and dark |
-| `diwali` | Premium (festive) | Deep marigold and maroon on cream, soft corners; rangoli pattern, gradient header, gold sparkles |
-| `christmas` | Premium (festive) | Pine green and berry red, rounded, shadows; snowflake pattern, gradient header, light snowfall |
+| `diwali` ("Rangoli") | Premium (festive) | Deep marigold and maroon on cream, soft corners; rangoli pattern, gradient header, gold sparkles |
+| `christmas` ("Evergreen") | Premium (festive) | Pine green and berry red, rounded, shadows; snowflake pattern, gradient header, light snowfall |
 
 ## Textures
 

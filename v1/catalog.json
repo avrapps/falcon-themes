@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "ref": "v1-2026.12.14",
+  "ref": "v1-2026.12.14.2",
   "items": [
     {
       "id": "paper",
@@ -200,11 +200,11 @@
       "id": "diwali",
       "type": "theme",
       "category": "FESTIVE",
-      "version": 2,
+      "version": 3,
       "tier": "PREMIUM",
       "names": {
-        "en": "Diwali",
-        "hi": "दिवाली"
+        "en": "Rangoli",
+        "hi": "रंगोली"
       },
       "preview": {
         "seeds": {
@@ -249,9 +249,9 @@
         }
       },
       "pack": {
-        "url": "themes/diwali/2/theme.json",
-        "sha256": "3120fd53f61f089d26147cbd266e563ce736c704e4e482daea4ba1861f6b5b68",
-        "bytes": 1775,
+        "url": "themes/diwali/3/theme.json",
+        "sha256": "d1187e491f9d721c56d685179ad4c00f394c1b22982418593546fc97f72f32f7",
+        "bytes": 1776,
         "fontBytes": 0,
         "assetBytes": 12982
       },
@@ -263,10 +263,10 @@
       "id": "christmas",
       "type": "theme",
       "category": "FESTIVE",
-      "version": 2,
+      "version": 3,
       "tier": "PREMIUM",
       "names": {
-        "en": "Christmas"
+        "en": "Evergreen"
       },
       "preview": {
         "seeds": {
@@ -310,8 +310,8 @@
         }
       },
       "pack": {
-        "url": "themes/christmas/2/theme.json",
-        "sha256": "12e83642272aba0f3b986120338e357b0c96a0a27ff92b0de1ba06e854ef4fe1",
+        "url": "themes/christmas/3/theme.json",
+        "sha256": "68ae1fba735c67109cd6eaf586c48948a70cdd577c9cc206c368c27b32a61efd",
         "bytes": 1725,
         "fontBytes": 0,
         "assetBytes": 4590

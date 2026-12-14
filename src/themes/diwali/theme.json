@@ -1,10 +1,10 @@
 {
   "id": "diwali",
-  "version": 2,
+  "version": 3,
   "minAppVersion": "2026.12",
   "names": {
-    "en": "Diwali",
-    "hi": "दिवाली"
+    "en": "Rangoli",
+    "hi": "रंगोली"
   },
   "category": "FESTIVE",
   "seeds": {
